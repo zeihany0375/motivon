@@ -1,0 +1,91 @@
+[0.006s] Invoking command in '/home/zeinazz/design_ws/build/mobile_robot_sim': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/zeinazz/design_ws/src/mobile_robot_sim -DCMAKE_INSTALL_PREFIX=/home/zeinazz/design_ws/install/mobile_robot_sim
+[0.207s] -- The C compiler identification is GNU 13.3.0
+[0.885s] -- The CXX compiler identification is GNU 13.3.0
+[1.500s] -- Detecting C compiler ABI info
+[1.728s] -- Detecting C compiler ABI info - done
+[1.733s] -- Check for working C compiler: /usr/bin/cc - skipped
+[1.733s] -- Detecting C compile features
+[1.733s] -- Detecting C compile features - done
+[1.824s] -- Detecting CXX compiler ABI info
+[2.045s] -- Detecting CXX compiler ABI info - done
+[2.051s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[2.051s] -- Detecting CXX compile features
+[2.051s] -- Detecting CXX compile features - done
+[2.057s] -- Found ament_cmake: 2.5.4 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[2.139s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[2.208s] -- Found ament_lint_auto: 0.17.3 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[2.275s] -- Added test 'copyright' to check source files copyright and LICENSE
+[2.380s] -- Added test 'flake8' to check Python code syntax and style conventions
+[2.380s] -- Configured 'flake8' exclude dirs and/or files: 
+[2.393s] -- Added test 'lint_cmake' to check CMake code style
+[2.399s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[2.455s] -- Added test 'xmllint' to check XML markup files
+[2.456s] -- Configuring done (2.4s)
+[2.458s] -- Generating done (0.0s)
+[2.460s] -- Build files have been written to: /home/zeinazz/design_ws/build/mobile_robot_sim
+[2.463s] Invoked command in '/home/zeinazz/design_ws/build/mobile_robot_sim' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/zeinazz/design_ws/src/mobile_robot_sim -DCMAKE_INSTALL_PREFIX=/home/zeinazz/design_ws/install/mobile_robot_sim
+[2.464s] Invoking command in '/home/zeinazz/design_ws/build/mobile_robot_sim': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/zeinazz/design_ws/build/mobile_robot_sim -- -j20 -l20
+[2.483s] Invoked command in '/home/zeinazz/design_ws/build/mobile_robot_sim' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/zeinazz/design_ws/build/mobile_robot_sim -- -j20 -l20
+[2.489s] Invoking command in '/home/zeinazz/design_ws/build/mobile_robot_sim': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --install /home/zeinazz/design_ws/build/mobile_robot_sim
+[2.492s] -- Install configuration: ""
+[2.493s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/urdf
+[2.493s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/urdf/DeliveryRobot_2.urdf
+[2.493s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/urdf/DeliveryRobot_2.csv
+[2.493s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes
+[2.493s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/RR_Wheel.STL
+[2.499s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/Lid.STL
+[2.500s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/FR_Wheel.STL
+[2.505s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/FL_Wheel.STL
+[2.509s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/RL_Wheel.STL
+[2.513s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/meshes/RobotBody.STL
+[2.545s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/launch
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/launch/__pycache__
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/launch/__pycache__/robot_gazebo.launch.cpython-312.pyc
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/launch/display.launch
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/launch/gazebo.launch
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/launch/robot_gazebo.launch.py
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/config
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/config/joint_names_DeliveryRobot_2.0(URDF).yaml
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/config/ekf_config.yaml
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/config/controllers.yaml
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/world
+[2.546s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/world/my_world.sdf.bak
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/world/my_world.sdf
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/dynamic_obstacle_node.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/test_lid.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/goal_sender_node.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/robot_navigator_node.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/test_movements.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/lid_control_node.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/test_obstacle.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/test_cmd_vel.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/start_stop_node.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/mecanum_drive_node.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/scripts/obstacle_avoidance.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/lib/mobile_robot_sim/obstacle_avoidance.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/lib/mobile_robot_sim/mecanum_drive_node.py
+[2.547s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/lib/mobile_robot_sim/goal_sender_node.py
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/lib/mobile_robot_sim/lid_control_node.py
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/lib/mobile_robot_sim/start_stop_node.py
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/lib/mobile_robot_sim/test_cmd_vel.py
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/lib/mobile_robot_sim/test_lid.py
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/lib/mobile_robot_sim/test_obstacle.py
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/lib/mobile_robot_sim/test_movements.py
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/lib/mobile_robot_sim/robot_navigator_node.py
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/ament_index/resource_index/package_run_dependencies/mobile_robot_sim
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/ament_index/resource_index/parent_prefix_path/mobile_robot_sim
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/environment/ament_prefix_path.sh
+[2.548s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/environment/ament_prefix_path.dsv
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/environment/path.sh
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/environment/path.dsv
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/local_setup.bash
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/local_setup.sh
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/local_setup.zsh
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/local_setup.dsv
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/package.dsv
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/ament_index/resource_index/packages/mobile_robot_sim
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/cmake/mobile_robot_simConfig.cmake
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/cmake/mobile_robot_simConfig-version.cmake
+[2.549s] -- Installing: /home/zeinazz/design_ws/install/mobile_robot_sim/share/mobile_robot_sim/package.xml
+[2.550s] Invoked command in '/home/zeinazz/design_ws/build/mobile_robot_sim' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --install /home/zeinazz/design_ws/build/mobile_robot_sim

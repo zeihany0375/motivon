@@ -26,6 +26,8 @@ install(
     scripts/test_lid.py
     scripts/test_obstacle.py
     scripts/test_movements.py
+    scripts/robot_navigator_node.py
+    scripts/dynamic_obstacle_node.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

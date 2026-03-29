@@ -4,6 +4,7 @@ import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 from std_srvs.srv import SetBool
+from std_msgs.msg import Bool
 
 
 class StartStopNode(Node):
@@ -38,6 +39,9 @@ class StartStopNode(Node):
         # Safety timer: if disabled, keep publishing zero
         self.timer = self.create_timer(0.1, self.safety_loop)
 
+        # Publish enabled state so navigator can wait
+        self._enabled_pub = self.create_publisher(Bool, '/robot_enabled_state', 1)
+
         self.get_logger().info('Start/Stop Node started. Service: /robot_enable')
         self.get_logger().info('Call: ros2 service call /robot_enable std_srvs/srv/SetBool "{data: true}"')
 
@@ -59,6 +63,9 @@ class StartStopNode(Node):
             self.pub.publish(msg)
 
     def safety_loop(self):
+        msg = Bool()
+        msg.data = self.enabled
+        self._enabled_pub.publish(msg)
         if not self.enabled:
             self._stop()
 

@@ -1,5 +1,5 @@
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, TimerAction
+from launch.actions import IncludeLaunchDescription, TimerAction, SetEnvironmentVariable, ExecuteProcess
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
@@ -14,6 +14,14 @@ def generate_launch_description():
     default_model_path = os.path.join(pkg_share, 'urdf', 'DeliveryRobot_2.urdf')
     world_file_path = os.path.join(pkg_share, 'world', 'my_world.sdf')
     ekf_config_path = os.path.join(pkg_share, 'config', 'ekf_config.yaml')
+
+    # Model paths for workshop_example world
+    # pkg_share is install/.../share/mobile_robot_sim — workspace root is 4 levels up
+    ws_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(pkg_share))))
+    collection_models = os.path.join(ws_root, 'src', 'mobile_robot_sim', 'worldd',
+                                     'gazebo_models_worlds_collection', 'models')
+    osrf_models = os.path.expanduser('~/.gz/models')
+    gz_resource_path = f'{collection_models}:{osrf_models}'
 
     # Robot State Publisher
     robot_state_publisher_node = Node(
@@ -69,13 +77,32 @@ def generate_launch_description():
         arguments=[
             '-topic', 'robot_description',
             '-name', 'DeliveryRobot_Sim',
-            '-x', '0.0', '-y', '0.0', '-z', '0.3',
-            '-R', '0.0', '-P', '0.0', '-Y', '0.0'
+            '-x', '2.5', '-y', '-1.46', '-z', '0.3',
+            '-R', '0.0', '-P', '0.0', '-Y', '1.5708'
         ],
         parameters=[{'use_sim_time': True}]
     )
 
-    # EKF Localization Node
+    # ── Kill stale Gazebo processes from any previous run ────────────────
+    # If a previous gz sim is still running, launching again would attach to
+    # the old world where the robot is at its last position and the entity
+    # 'DeliveryRobot_Sim' already exists, causing the respawn to fail silently.
+    kill_stale = ExecuteProcess(
+        cmd=['bash', '-c',
+             'pkill -9 -f "gz sim"   2>/dev/null; '
+             'pkill -9 -f "ruby.*gz" 2>/dev/null; '
+             'pkill -9 -x gz         2>/dev/null; '
+             'sleep 0.5; true'],
+        output='log')
+
+    # Delay Gazebo start by 2 s so the kill above finishes first
+    delay_gazebo = TimerAction(period=2.0, actions=[gazebo])
+
+    # Spawn at t=7 s — Gazebo starts at t=2 and needs ~5 s to fully load
+    delay_spawn = TimerAction(period=7.0, actions=[node_gz_spawn_entity])
+
+    # EKF, lid control, start-stop all start at t=10 s so the robot is
+    # physically in place and the bridge is delivering real odometry
     robot_localization_node = Node(
         package='robot_localization',
         executable='ekf_node',
@@ -83,6 +110,7 @@ def generate_launch_description():
         output='screen',
         parameters=[ekf_config_path, {'use_sim_time': True}]
     )
+    delay_ekf = TimerAction(period=10.0, actions=[robot_localization_node])
 
     # Lid Control Node (Gazebo-native JointPositionController handles the physics)
     lid_control_node = Node(
@@ -92,7 +120,7 @@ def generate_launch_description():
         output='screen',
         parameters=[{'use_sim_time': True}]
     )
-    delay_lid_control = TimerAction(period=5.0, actions=[lid_control_node])
+    delay_lid_control = TimerAction(period=10.0, actions=[lid_control_node])
 
     # Start/Stop Node (gates /cmd_vel_input -> /cmd_vel)
     start_stop_node = Node(
@@ -102,14 +130,54 @@ def generate_launch_description():
         output='screen',
         parameters=[{'use_sim_time': True}]
     )
-    delay_start_stop = TimerAction(period=5.0, actions=[start_stop_node])
+    delay_start_stop = TimerAction(period=10.0, actions=[start_stop_node])
+
+    set_gz_resource_path = SetEnvironmentVariable(
+        name='GZ_SIM_RESOURCE_PATH',
+        value=gz_resource_path
+    )
+
+    # Dynamic Obstacle Node – spawns red boxes in robot's path
+    dynamic_obstacle_node = Node(
+        package='mobile_robot_sim',
+        executable='dynamic_obstacle_node.py',
+        name='dynamic_obstacle_node',
+        output='screen',
+        parameters=[{'use_sim_time': True}]
+    )
+    delay_dynamic_obstacle = TimerAction(period=12.0, actions=[dynamic_obstacle_node])
+
+    # Goal Sender Node – publishes navigation goals on /navigation_goals
+    goal_sender_node = Node(
+        package='mobile_robot_sim',
+        executable='goal_sender_node.py',
+        name='goal_sender_node',
+        output='screen',
+        parameters=[{'use_sim_time': True}]
+    )
+    delay_goal_sender = TimerAction(period=13.0, actions=[goal_sender_node])
+
+    # Navigator Node – main delivery route controller
+    navigator_node = Node(
+        package='mobile_robot_sim',
+        executable='robot_navigator_node.py',
+        name='robot_navigator_node',
+        output='screen',
+        parameters=[{'use_sim_time': True}]
+    )
+    delay_navigator = TimerAction(period=14.0, actions=[navigator_node])
 
     return LaunchDescription([
-        gazebo,
-        bridge_gz,
-        node_gz_spawn_entity,
+        set_gz_resource_path,
+        kill_stale,                  # t=0: kill any stale gz sim
+        delay_gazebo,                # t=2: fresh Gazebo world
+        bridge_gz,                   # starts immediately (retries until Gazebo ready)
         robot_state_publisher_node,
-        robot_localization_node,
-        delay_lid_control,
-        delay_start_stop,
+        delay_spawn,                 # t=7: spawn robot at (2.5, -1.46)
+        delay_ekf,                   # t=10: EKF after robot is spawned
+        delay_lid_control,           # t=10: lid control
+        delay_start_stop,            # t=10: start-stop gate
+        delay_dynamic_obstacle,      # t=12: dynamic obstacle spawner
+        delay_goal_sender,           # t=13: publish navigation goals
+        delay_navigator,             # t=14: navigation controller
     ])
